@@ -1,0 +1,52 @@
+name: Validacao CI
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verificar sintaxe JS, dependencias locais e higiene textual
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const vm = require("node:vm");
+            const assert = require("node:assert/strict");
+
+            for (const dep of ["lib/pdf.min.js", "lib/pdf.worker.js"]) {
+              assert.ok(fs.existsSync(dep), `Dependencia local ausente: ${dep}`);
+            }
+
+            for (const file of ["index.html", "README.md"]) {
+              const content = fs.readFileSync(file, "utf8");
+              assert.ok(!/[\u2013\u2014]/.test(content), `Travessao encontrado em ${file}`);
+            }
+
+            const html = fs.readFileSync("index.html", "utf8");
+            assert.ok(
+              !/[\u2600-\u27BF]|[\uD83C-\uDBFF][\uDC00-\uDFFF]/.test(html),
+              "Emoji solto encontrado em index.html"
+            );
+
+            const scriptRegex = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+            let match;
+            let blocks = 0;
+            while ((match = scriptRegex.exec(html)) !== null) {
+              blocks++;
+              new vm.Script(match[1], { filename: `index.html#script-${blocks}` });
+            }
+            assert.ok(blocks >= 1, "Bloco inline <script> nao encontrado em index.html");
+            console.log(`Validacao concluida: ${blocks} bloco(s) JS verificado(s) com sucesso.`);
+          '

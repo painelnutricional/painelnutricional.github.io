@@ -299,18 +299,25 @@
       position: relative;
     }
     .box-vitorias .list-items li::before {
-      content: "✔";
+      content: "";
       position: absolute;
-      left: 0;
-      color: var(--success);
-      font-weight: bold;
+      left: 3px;
+      top: 5px;
+      width: 5px;
+      height: 9px;
+      border: solid var(--success);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
     }
     .box-atencao .list-items li::before {
-      content: "✦";
+      content: "";
       position: absolute;
-      left: 0;
-      color: var(--warning);
-      font-weight: bold;
+      left: 2px;
+      top: 7px;
+      width: 6px;
+      height: 6px;
+      border: 2px solid var(--warning);
+      transform: rotate(45deg);
     }
 
     /* Conduta Nutricional Card */
@@ -2930,7 +2937,7 @@
   <!-- Top Sticky Header com Seletor Limpo e Direto -->
   <header class="top-header">
     <div class="brand-section">
-      <div class="brand-icon">📋</div>
+      <div class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></div>
       <div class="brand-text">
         <h1>Painel Nutricional</h1>
         <span>Prontuário & Gestão de Formulários Clínicos</span>
@@ -3006,6 +3013,55 @@
     }
     window.escapeHtml = escapeHtml;
 
+    const UI_ICON_PATHS = {
+      clipboard: '<rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      pin: '<line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>',
+      flask: '<path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>',
+      pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+      stethoscope: '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      brain: '<path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54Z"/>',
+      leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+      alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+      lightbulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+      fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+      edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+      folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+      sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+      target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+      droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+      activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+      scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+      trendingUp: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      barChart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+      award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+      download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>'
+    };
+
+    function uiIcon(name, size = 15, extraStyle = "vertical-align:-2px;flex-shrink:0;") {
+      const inner = UI_ICON_PATHS[name] || UI_ICON_PATHS.pin;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${extraStyle}">${inner}</svg>`;
+    }
+    window.uiIcon = uiIcon;
+
     let privacyMode = (localStorage.getItem("painel_privacy_mode") !== "false");
     window.patientFullNameMap = {
       "T.P.F.": "Tatiana Prado Fernandes",
@@ -3045,7 +3101,7 @@
     } else {
       renderEmptyState();
     }
-      showToast(privacyMode ? "Sigilo ativado (iniciais)" : "Sigilo desativado (nomes completos)", "✓");
+      showToast(privacyMode ? "Sigilo ativado (iniciais)" : "Sigilo desativado (nomes completos)", "check");
     }
 
     
@@ -3146,20 +3202,20 @@
     }
 
         function getThemeIcon(themeName) {
-      if (!themeName) return "📌";
+      if (!themeName) return uiIcon("pin", 16);
       const lt = themeName.toLowerCase();
-      if (lt.includes("exame") || lt.includes("laborat")) return "🔬";
-      if (lt.includes("medicamento") || lt.includes("suplement")) return "💊";
-      if (lt.includes("digest") || lt.includes("intestino") || lt.includes("sintoma")) return "🩺";
-      if (lt.includes("sono") || lt.includes("energia") || lt.includes("treino")) return "⚡";
-      if (lt.includes("fome") || lt.includes("apetite") || lt.includes("saciedade")) return "🍽️";
-      if (lt.includes("emoç") || lt.includes("emoc") || lt.includes("ansiedade") || lt.includes("comportamento")) return "🧠";
-      if (lt.includes("aliment") || lt.includes("refeiç") || lt.includes("refeic") || lt.includes("rotina")) return "🥗";
-      if (lt.includes("alerta") || lt.includes("cuidado") || lt.includes("médic")) return "⚠️";
-      if (lt.includes("histór") || lt.includes("histor") || lt.includes("partida")) return "📋";
-      if (lt.includes("ajuste") || lt.includes("vitór") || lt.includes("vitor") || lt.includes("evolu")) return "💡";
-      if (lt.includes("orientaç") || lt.includes("orientac") || lt.includes("conduta")) return "📝";
-      return "📌";
+      if (lt.includes("exame") || lt.includes("laborat")) return uiIcon("flask", 16);
+      if (lt.includes("medicamento") || lt.includes("suplement")) return uiIcon("pill", 16);
+      if (lt.includes("digest") || lt.includes("intestino") || lt.includes("sintoma")) return uiIcon("stethoscope", 16);
+      if (lt.includes("sono") || lt.includes("energia") || lt.includes("treino")) return uiIcon("zap", 16);
+      if (lt.includes("fome") || lt.includes("apetite") || lt.includes("saciedade")) return uiIcon("utensils", 16);
+      if (lt.includes("emoç") || lt.includes("emoc") || lt.includes("ansiedade") || lt.includes("comportamento")) return uiIcon("brain", 16);
+      if (lt.includes("aliment") || lt.includes("refeiç") || lt.includes("refeic") || lt.includes("rotina")) return uiIcon("leaf", 16);
+      if (lt.includes("alerta") || lt.includes("cuidado") || lt.includes("médic")) return uiIcon("alert", 16);
+      if (lt.includes("histór") || lt.includes("histor") || lt.includes("partida")) return uiIcon("clipboard", 16);
+      if (lt.includes("ajuste") || lt.includes("vitór") || lt.includes("vitor") || lt.includes("evolu")) return uiIcon("lightbulb", 16);
+      if (lt.includes("orientaç") || lt.includes("orientac") || lt.includes("conduta")) return uiIcon("fileText", 16);
+      return uiIcon("pin", 16);
     }
 
     function renameThemePrompt(patientName, oldThemeName, event) {
@@ -3183,7 +3239,7 @@
 
       saveToLocalStorage(false);
       renderPatientView(patientName);
-      showToast(`Tema renomeado para "${trimmedNew}"! (${updatedCount} perguntas atualizadas)`, "✏️");
+      showToast(`Tema renomeado para "${trimmedNew}"! (${updatedCount} perguntas atualizadas)`, "edit");
     }
 
     function moveQuestionThemePrompt(patientName, formIdx, qaIdx, currentTheme, event) {
@@ -3216,7 +3272,7 @@
       targetQa.tema = newTheme;
       saveToLocalStorage(false);
       renderPatientView(patientName);
-      showToast(`Pergunta movida para "${newTheme}" com sucesso!`, "📁");
+      showToast(`Pergunta movida para "${newTheme}" com sucesso!`, "folder");
     }
 
     function createNewThemePrompt(patientName) {
@@ -3229,7 +3285,7 @@
       if (forms.length > 0 && forms[0].perguntas_e_respostas && forms[0].perguntas_e_respostas.length > 0) {
         alert(`Eixo temático "${cleanTheme}" pronto!\n\nAgora basta clicar em "Mover tema" em qualquer pergunta que queira colocar neste novo eixo.`);
       } else {
-        showToast(`Eixo "${cleanTheme}" criado!`, "💡");
+        showToast(`Eixo "${cleanTheme}" criado!`, "lightbulb");
       }
     }
 
@@ -3367,7 +3423,7 @@
       }
       if (btn) {
         btn.classList.toggle('active', isOrganizeMode);
-        btn.innerHTML = isOrganizeMode ? '✅ Concluir Organização' : '🛠️ Organizar Eixos';
+        btn.innerHTML = isOrganizeMode ? (uiIcon('check', 14, 'vertical-align:-2px;margin-right:4px;') + 'Concluir Organização') : (uiIcon('sliders', 14, 'vertical-align:-2px;margin-right:4px;') + 'Organizar Eixos');
       }
     }
 
@@ -3436,7 +3492,7 @@
       if (badge) {
         if (globalSearchQuery) {
           badge.style.display = 'inline-flex';
-          badge.innerHTML = '🎯 ' + matchCount + (matchCount === 1 ? ' resposta encontrada' : ' respostas encontradas');
+          badge.innerHTML = uiIcon('target', 13, 'vertical-align:-2px;margin-right:4px;') + matchCount + (matchCount === 1 ? ' resposta encontrada' : ' respostas encontradas');
         } else {
           badge.style.display = 'none';
         }
@@ -3486,7 +3542,7 @@
 
       if (themeEntries.length === 0) {
         html += '<div style="padding: 32px; text-align: center; color: var(--text-muted); background: #faf9f6; border-radius: 12px; border: 1px dashed var(--border); margin-top: 16px;">';
-        html += '  <span style="font-size: 32px; display: block; margin-bottom: 8px;">📄</span>';
+        html += '  <span style="display: flex; justify-content: center; margin-bottom: 10px; color: var(--primary);">' + uiIcon('fileText', 30, 'display:block;') + '</span>';
         html += '  <strong>Nenhum formulário cadastrado ainda.</strong><br/>';
         html += '  <span>Clique no botão verde acima para carregar o primeiro formulário desta paciente.</span>';
         html += '</div>';
@@ -3506,7 +3562,7 @@
         html += '  <div class="accordion-header" onclick="toggleAccordion(this)">';
         html += '    <div class="acc-title">' + icon + ' <span>' + escapeHtml(themeName) + '</span> <span class="acc-count" title="' + visibleItems.length + (visibleItems.length === 1 ? ' resposta' : ' respostas') + '"><span class="acc-count-num">' + visibleItems.length + '</span><span class="acc-count-label">' + (visibleItems.length === 1 ? ' resposta' : ' respostas') + '</span></span></div>';
         html += '    <div class="theme-header-right" style="display:flex; align-items:center; gap:8px;">';
-        html += '      <button class="btn-theme-action organize-only" onclick="renameThemePrompt(\'' + patientName.replace(/'/g, "\\'") + '\', \'' + themeName.replace(/'/g, "\\'") + '\', event)" title="Renomear este tema">✏️ Renomear</button>';
+        html += '      <button class="btn-theme-action organize-only" onclick="renameThemePrompt(\'' + patientName.replace(/'/g, "\\'") + '\', \'' + themeName.replace(/'/g, "\\'") + '\', event)" title="Renomear este tema">' + uiIcon('edit', 13, 'vertical-align:-2px;margin-right:4px;') + 'Renomear</button>';
         html += '      <div class="acc-icon">▼</div>';
         html += '    </div>';
         html += '  </div>';
@@ -3516,9 +3572,9 @@
           html += '<div class="qa-card">';
           html += '  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">';
           html += '    <div class="qa-meta">';
-          html += '      <span class="qa-meta-form">📄 ' + escapeHtml(qaItem.form) + '</span>';
+          html += '      <span class="qa-meta-form">' + uiIcon('fileText', 13, 'vertical-align:-2px;margin-right:4px;') + escapeHtml(qaItem.form) + '</span>';
           html += '      <span>•</span>';
-          html += '      <span>📅 ' + escapeHtml(qaItem.date) + '</span>';
+          html += '      <span>' + uiIcon('calendar', 13, 'vertical-align:-2px;margin-right:4px;') + escapeHtml(qaItem.date) + '</span>';
           html += '    </div>';
           html += '    <button class="btn-move-qa" onclick="moveQuestionThemePrompt(\'' + patientName.replace(/'/g, "\\'") + '\', ' + qaItem.formIdx + ', ' + qaItem.qaIdx + ', \'' + themeName.replace(/'/g, "\\'") + '\', event)" title="Mover esta pergunta para outro tema">⇄ Mover tema</button>';
           html += '  </div>';
@@ -3535,7 +3591,7 @@
 
       if (queryLower && matchCount === 0) {
         html = '<div style="padding: 40px; text-align: center; color: var(--text-muted); background: #faf9f6; border-radius: 12px; border: 1px dashed var(--border);">';
-        html += '  <span style="font-size: 32px; display: block; margin-bottom: 8px;">🔍</span>';
+        html += '  <span style="display: flex; justify-content: center; margin-bottom: 10px; color: var(--text-muted);">' + uiIcon('search', 30, 'display:block;') + '</span>';
         html += '  <strong>Nenhuma resposta encontrada para "' + escapeHtml(searchQuery) + '".</strong><br/>';
         html += '  <span>Tente buscar por termos sinônimos (ex: "água", "intestino", "energia", "sono", "suplemento").</span>';
         html += '</div>';
@@ -3591,12 +3647,12 @@
         html += '    <div>';
         html += '      <div class="form-sub-title">';
         html += '        <span class="form-sub-badge">#' + (fIdx + 1) + '</span>';
-        html += '        <span>📄 ' + escapeHtml(f.titulo_formulario) + '</span>';
+        html += '        <span>' + uiIcon('fileText', 15, 'vertical-align:-2px;margin-right:5px;') + escapeHtml(f.titulo_formulario) + '</span>';
         html += '      </div>';
-        html += '      <div class="form-sub-meta">📅 Preenchido em <strong>' + escapeHtml(f.respondido_em) + '</strong> • ' + qCount + ' perguntas totais' + (queryLower ? ' (<strong>' + filteredQas.length + ' correspondências</strong>)' : '') + '</div>';
+        html += '      <div class="form-sub-meta">' + uiIcon('calendar', 13, 'vertical-align:-2px;margin-right:4px;') + 'Preenchido em <strong>' + escapeHtml(f.respondido_em) + '</strong> • ' + qCount + ' perguntas totais' + (queryLower ? ' (<strong>' + filteredQas.length + ' correspondências</strong>)' : '') + '</div>';
         html += '    </div>';
         html += '    <div style="display: flex; align-items: center; gap: 10px;">';
-        html += '      <button class="btn-action-secondary" onclick="deletePatientFormPrompt(\'' + patientName.replace(/'/g, "\\'") + '\', ' + fIdx + ', event)" title="Excluir este formulário individual" style="color: #c62828; font-size: 12px; padding: 4px 10px;">🗑️ Excluir formulário</button>';
+        html += '      <button class="btn-action-secondary" onclick="deletePatientFormPrompt(\'' + patientName.replace(/'/g, "\\'") + '\', ' + fIdx + ', event)" title="Excluir este formulário individual" style="color: #c62828; font-size: 12px; padding: 4px 10px;">' + uiIcon('trash', 13, 'vertical-align:-2px;margin-right:4px;') + 'Excluir formulário</button>';
         html += '      <span style="font-size: 13px; color: var(--text-muted);">▼</span>';
         html += '    </div>';
         html += '  </div>';
@@ -3624,7 +3680,7 @@
 
       if (queryLower && matchCount === 0) {
         html = '<div style="padding: 40px; text-align: center; color: var(--text-muted); background: #faf9f6; border-radius: 12px; border: 1px dashed var(--border);">';
-        html += '  <span style="font-size: 32px; display: block; margin-bottom: 8px;">🔍</span>';
+        html += '  <span style="display: flex; justify-content: center; margin-bottom: 10px; color: var(--text-muted);">' + uiIcon('search', 30, 'display:block;') + '</span>';
         html += '  <strong>Nenhum formulário possui respostas para "' + escapeHtml(searchQuery) + '".</strong>';
         html += '</div>';
       }
@@ -3639,37 +3695,44 @@
       const indicators = [
         {
           id: 'adesao',
-          title: '🎯 Adesão, Dedicação & Avaliação da Semana',
+          icon: 'target',
+          title: 'Adesão, Dedicação & Avaliação da Semana',
           keywords: ['dedicou', 'semana alimentar', 'vitória', 'adesão', 'dificuldade', 'define sua semana', 'resumo da semana']
         },
         {
           id: 'intestino',
-          title: '🌿 Trânsito Intestinal & Saúde Digestiva',
+          icon: 'leaf',
+          title: 'Trânsito Intestinal & Saúde Digestiva',
           keywords: ['intestino', 'evacua', 'banheiro diariamente', 'gases', 'fezes', 'estômago', 'refluxo']
         },
         {
           id: 'agua',
-          title: '💧 Hidratação & Consumo de Água',
+          icon: 'droplet',
+          title: 'Hidratação & Consumo de Água',
           keywords: ['água', 'líquidos', 'hidratação', 'beber água']
         },
         {
           id: 'energia',
-          title: '⚡ Disposição, Nível de Energia & Sono',
+          icon: 'zap',
+          title: 'Disposição, Nível de Energia & Sono',
           keywords: ['disposição', 'energia', 'cansaço', 'sono', 'acorda', 'sonolência']
         },
         {
           id: 'fome_saciedade',
-          title: '🍽️ Fome, Saciedade & Desejo por Doces/Massas',
+          icon: 'utensils',
+          title: 'Fome, Saciedade & Desejo por Doces/Massas',
           keywords: ['fome', 'apetite', 'doces', 'massas', 'saciedade', 'terminar suas refeições']
         },
         {
           id: 'treinos',
-          title: '🏋️ Treinos & Atividade Física',
+          icon: 'activity',
+          title: 'Treinos & Atividade Física',
           keywords: ['musculação', 'treino', 'exercício', 'atividade física', 'corrida', 'cardio']
         },
         {
           id: 'antropometria',
-          title: '⚖️ Peso, Medidas & Percepção Corporal',
+          icon: 'scale',
+          title: 'Peso, Medidas & Percepção Corporal',
           keywords: ['peso atual', 'altura', 'meta desejada', 'medidas', 'perda de peso', 'roupas']
         }
       ];
@@ -3711,7 +3774,7 @@
           const isOpen = queryLower ? ' open' : '';
           html += '<div class="accordion-item' + isOpen + '">';
           html += '  <div class="accordion-header" onclick="toggleAccordion(this)">';
-          html += '    <div class="acc-title">' + ind.title + ' <span class="acc-count" title="' + matchingNodes.length + (matchingNodes.length === 1 ? ' registro' : ' registros') + '"><span class="acc-count-num">' + matchingNodes.length + '</span><span class="acc-count-label">' + (matchingNodes.length === 1 ? ' registro' : ' registros') + '</span></span></div>';
+          html += '    <div class="acc-title">' + uiIcon(ind.icon, 16) + ' <span>' + escapeHtml(ind.title) + '</span> <span class="acc-count" title="' + matchingNodes.length + (matchingNodes.length === 1 ? ' registro' : ' registros') + '"><span class="acc-count-num">' + matchingNodes.length + '</span><span class="acc-count-label">' + (matchingNodes.length === 1 ? ' registro' : ' registros') + '</span></span></div>';
           html += '    <div class="acc-icon">▼</div>';
           html += '  </div>';
           html += '  <div class="accordion-body">';
@@ -3720,9 +3783,9 @@
           matchingNodes.forEach(node => {
             html += '<div class="evo-node">';
             html += '  <div class="evo-node-header">';
-            html += '    <span class="evo-node-form">📄 ' + escapeHtml(node.formTitle) + '</span>';
+            html += '    <span class="evo-node-form">' + uiIcon('fileText', 13, 'vertical-align:-2px;margin-right:4px;') + escapeHtml(node.formTitle) + '</span>';
             html += '    <span>•</span>';
-            html += '    <span>📅 ' + escapeHtml(node.date) + '</span>';
+            html += '    <span>' + uiIcon('calendar', 13, 'vertical-align:-2px;margin-right:4px;') + escapeHtml(node.date) + '</span>';
             html += '  </div>';
             html += '  <div class="evo-node-question">' + highlightText(node.pergunta, searchQuery) + '</div>';
             html += '  <div class="evo-node-answer">' + highlightText(node.resposta, searchQuery) + '</div>';
@@ -3739,7 +3802,7 @@
 
       if (indicatorsRendered === 0) {
         html = '<div style="padding: 40px; text-align: center; color: var(--text-muted); background: #faf9f6; border-radius: 12px; border: 1px dashed var(--border);">';
-        html += '  <span style="font-size: 32px; display: block; margin-bottom: 8px;">📈</span>';
+        html += '  <span style="display: flex; justify-content: center; margin-bottom: 10px; color: var(--primary);">' + uiIcon('trendingUp', 30, 'display:block;') + '</span>';
         html += '  <strong>Nenhum indicador correspondente encontrado.</strong><br/>';
         html += '  <span>Importe mais formulários ou remova o filtro de busca para visualizar a evolução completa.</span>';
         html += '</div>';
@@ -3755,23 +3818,23 @@
       // 1. Linha de Base, Objetivos & Ponto de Partida
       html += '<div class="summary-section-block">';
       html += '  <div class="summary-block-header">';
-      html += '    <h3 class="summary-block-title">🎯 Linha de Base, Objetivos & Ponto de Partida</h3>';
+      html += '    <h3 class="summary-block-title">' + uiIcon('target', 17, 'vertical-align:-3px;margin-right:6px;') + 'Linha de Base, Objetivos & Ponto de Partida</h3>';
       html += '  </div>';
       html += '  <div class="baseline-grid" style="margin-bottom: 0;">';
       html += '    <div class="baseline-box">';
-      html += '      <div class="baseline-box-title">🎯 Objetivo Principal</div>';
+      html += '      <div class="baseline-box-title">' + uiIcon('target', 14, 'vertical-align:-2px;margin-right:5px;') + 'Objetivo Principal</div>';
       html += '      <div class="baseline-box-content">' + escapeHtml(synth.baseline.objetivo) + '</div>';
       html += '    </div>';
       html += '    <div class="baseline-box">';
-      html += '      <div class="baseline-box-title">⚖️ Antropometria & Histórico</div>';
+      html += '      <div class="baseline-box-title">' + uiIcon('scale', 14, 'vertical-align:-2px;margin-right:5px;') + 'Antropometria & Histórico</div>';
       html += '      <div class="baseline-box-content">' + escapeHtml(synth.baseline.historico) + '</div>';
       html += '    </div>';
       html += '    <div class="baseline-box">';
-      html += '      <div class="baseline-box-title">⚠️ Queixas Iniciais</div>';
+      html += '      <div class="baseline-box-title">' + uiIcon('alert', 14, 'vertical-align:-2px;margin-right:5px;') + 'Queixas Iniciais</div>';
       html += '      <div class="baseline-box-content">' + escapeHtml(synth.baseline.queixas) + '</div>';
       html += '    </div>';
       html += '    <div class="baseline-box">';
-      html += '      <div class="baseline-box-title">🕒 Rotina & Treinos</div>';
+      html += '      <div class="baseline-box-title">' + uiIcon('clock', 14, 'vertical-align:-2px;margin-right:5px;') + 'Rotina & Treinos</div>';
       html += '      <div class="baseline-box-content">' + escapeHtml(synth.baseline.rotina) + '</div>';
       html += '    </div>';
       html += '  </div>';
@@ -3780,19 +3843,19 @@
       // 2. Evolução Clínica Sintetizada
       const evoText = synth.evolutionSummary || (synth.evolucao && synth.evolucao.sintese) || "Paciente em acompanhamento clínico regular.";
       html += '<div class="evolution-card" style="margin-bottom: 0;">';
-      html += '  <strong>📊 Síntese Analisada da Evolução:</strong> ' + escapeHtml(evoText);
+      html += '  <strong>' + uiIcon('barChart', 15, 'vertical-align:-2px;margin-right:5px;') + 'Síntese Analisada da Evolução:</strong> ' + escapeHtml(evoText);
       html += '</div>';
 
       // 3. Vitórias & Conquistas vs Pontos de Atenção
       html += '<div class="dual-grid" style="margin-bottom: 0;">';
       html += '  <div class="box-vitorias">';
-      html += '    <h4>🏆 Vitórias & Conquistas Consolidadas</h4>';
+      html += '    <h4>' + uiIcon('award', 16, 'vertical-align:-2px;margin-right:5px;') + 'Vitórias & Conquistas Consolidadas</h4>';
       html += '    <ul class="list-items">';
       (synth.vitorias || []).forEach(v => { html += '<li>' + escapeHtml(v) + '</li>'; });
       html += '    </ul>';
       html += '  </div>';
       html += '  <div class="box-atencao">';
-      html += '    <h4>🔸 Pontos de Atenção & Alertas Clínicos</h4>';
+      html += '    <h4>' + uiIcon('alert', 16, 'vertical-align:-2px;margin-right:5px;') + 'Pontos de Atenção & Alertas Clínicos</h4>';
       html += '    <ul class="list-items">';
       (synth.atencao || []).forEach(a => { html += '<li>' + escapeHtml(a) + '</li>'; });
       html += '    </ul>';
@@ -3824,19 +3887,19 @@
 
       html += '<div class="summary-section-block">';
       html += '  <div class="summary-block-header">';
-      html += '    <h3 class="summary-block-title">🩺 Fatos Médicos Coletados nos Formulários</h3>';
+      html += '    <h3 class="summary-block-title">' + uiIcon('stethoscope', 17, 'vertical-align:-3px;margin-right:6px;') + 'Fatos Médicos Coletados nos Formulários</h3>';
       html += '  </div>';
       html += '  <div class="med-facts-grid" style="margin-top: 0;">';
       html += '    <div class="med-fact-card">';
-      html += '      <div class="med-fact-title">💊 Medicamentos & Suplementos</div>';
+      html += '      <div class="med-fact-title">' + uiIcon('pill', 14, 'vertical-align:-2px;margin-right:5px;') + 'Medicamentos & Suplementos</div>';
       html += '      <div class="med-fact-body">' + escapeHtml(meds) + '</div>';
       html += '    </div>';
       html += '    <div class="med-fact-card">';
-      html += '      <div class="med-fact-title">⚠️ Alergias & Intolerâncias</div>';
+      html += '      <div class="med-fact-title">' + uiIcon('alert', 14, 'vertical-align:-2px;margin-right:5px;') + 'Alergias & Intolerâncias</div>';
       html += '      <div class="med-fact-body">' + escapeHtml(allergies) + '</div>';
       html += '    </div>';
       html += '    <div class="med-fact-card">';
-      html += '      <div class="med-fact-title">📋 Patologias Diagnosticadas</div>';
+      html += '      <div class="med-fact-title">' + uiIcon('clipboard', 14, 'vertical-align:-2px;margin-right:5px;') + 'Patologias Diagnosticadas</div>';
       html += '      <div class="med-fact-body">' + escapeHtml(diseases) + '</div>';
       html += '    </div>';
       html += '  </div>';
@@ -3909,22 +3972,22 @@
 
       html += '  <div class="view-mode-bar">';
       html += '    <div class="view-tabs-container">';
-      html += '      <button class="view-tab-btn' + (currentViewMode === 'summary' ? ' active' : '') + '" data-mode="summary" onclick="switchViewMode(\'summary\')">🩺 Resumo Clínico</button>';
-      html += '      <button class="view-tab-btn' + (currentViewMode === 'themes' ? ' active' : '') + '" data-mode="themes" onclick="switchViewMode(\'themes\')">📂 Por Eixo Temático</button>';
-      html += '      <button class="view-tab-btn' + (currentViewMode === 'forms' ? ' active' : '') + '" data-mode="forms" onclick="switchViewMode(\'forms\')">📋 Por Formulário</button>';
-      html += '      <button class="view-tab-btn' + (currentViewMode === 'evolution' ? ' active' : '') + '" data-mode="evolution" onclick="switchViewMode(\'evolution\')">📈 Evolução Comparativa</button>';
+      html += '      <button class="view-tab-btn' + (currentViewMode === 'summary' ? ' active' : '') + '" data-mode="summary" onclick="switchViewMode(\'summary\')">' + uiIcon('stethoscope', 15, 'display:block;') + ' Resumo Clínico</button>';
+      html += '      <button class="view-tab-btn' + (currentViewMode === 'themes' ? ' active' : '') + '" data-mode="themes" onclick="switchViewMode(\'themes\')">' + uiIcon('folder', 15, 'display:block;') + ' Por Eixo Temático</button>';
+      html += '      <button class="view-tab-btn' + (currentViewMode === 'forms' ? ' active' : '') + '" data-mode="forms" onclick="switchViewMode(\'forms\')">' + uiIcon('clipboard', 15, 'display:block;') + ' Por Formulário</button>';
+      html += '      <button class="view-tab-btn' + (currentViewMode === 'evolution' ? ' active' : '') + '" data-mode="evolution" onclick="switchViewMode(\'evolution\')">' + uiIcon('trendingUp', 15, 'display:block;') + ' Evolução Comparativa</button>';
       html += '    </div>';
       html += '    <div class="view-actions-right">';
       html += '      <div class="search-box-wrapper">';
-      html += '        <span class="search-icon-left">🔍</span>';
+      html += '        <span class="search-icon-left" style="display:inline-flex;align-items:center;">' + uiIcon('search', 14, 'display:block;') + '</span>';
       html += '        <input type="text" id="globalSearchInput" value="' + escapeHtml(globalSearchQuery) + '" placeholder="Buscar nas respostas (ex: intestino, creatina, sono...)" oninput="handleGlobalSearch(this.value)" />';
-      html += '        <button id="searchClearBtn" class="search-clear-btn" style="' + (globalSearchQuery ? 'display:block;' : '') + '" onclick="clearGlobalSearch()" title="Limpar busca">✕</button>';
+      html += '        <button id="searchClearBtn" class="search-clear-btn" style="' + (globalSearchQuery ? 'display:block;' : '') + '" onclick="clearGlobalSearch()" title="Limpar busca" aria-label="Limpar busca">' + uiIcon('x', 14, 'display:block;') + '</button>';
       html += '      </div>';
       html += '      <span id="searchResultsBadge" class="search-results-badge" style="display: none;"></span>';
       html += '      <button id="btnOrganizeToggle" class="btn-organize-toggle' + (isOrganizeMode ? ' active' : '') + '" style="' + (currentViewMode === 'themes' ? 'display:inline-flex;' : 'display:none;') + '" onclick="toggleOrganizeMode()" title="Ativar para renomear eixos ou mover perguntas">';
-      html += isOrganizeMode ? '✅ Concluir Organização' : '🛠️ Organizar Eixos';
+      html += isOrganizeMode ? (uiIcon('check', 14, 'vertical-align:-2px;margin-right:4px;') + 'Concluir Organização') : (uiIcon('sliders', 14, 'vertical-align:-2px;margin-right:4px;') + 'Organizar Eixos');
       html += '      </button>';
-      html += '      <button class="btn-new-theme organize-only" onclick="createNewThemePrompt(\'' + name.replace(/'/g, "\\'") + '\')" title="Criar um novo eixo temático personalizado">➕ Novo Eixo</button>';
+      html += '      <button class="btn-new-theme organize-only" onclick="createNewThemePrompt(\'' + name.replace(/'/g, "\\'") + '\')" title="Criar um novo eixo temático personalizado">' + uiIcon('plus', 14, 'vertical-align:-2px;margin-right:4px;') + 'Novo Eixo</button>';
       html += '    </div>';
       html += '  </div>';
 
@@ -4004,7 +4067,7 @@
       
 initControls();
           switchPatient(patientNames[0]);
-          alert('✅ ' + raw.length + ' formulários carregados com sucesso! O painel foi atualizado.');
+          alert(raw.length + ' formulários carregados com sucesso! O painel foi atualizado.');
         } catch(err) {
           alert('Erro ao processar arquivo JSON: ' + err.message);
         }
@@ -4032,7 +4095,7 @@ initControls();
     if (navigator.storage && navigator.storage.persist) {
       navigator.storage.persist().then(isPersistent => {
         if (isPersistent) {
-          console.log("🔒 Armazenamento persistente e duradouro ativado pelo navegador.");
+          console.log("Armazenamento persistente e duradouro ativado pelo navegador.");
         }
       }).catch(e => console.warn(e));
     }
@@ -4124,11 +4187,11 @@ initControls();
           Object.keys(patientsData).forEach(k => patientNames.push(k));
           initControls();
           switchPatient(patientNames[0]);
-          showToast("Prontuários recuperados com sucesso da proteção automática!", "🛡️");
+          showToast("Prontuários recuperados com sucesso da proteção automática!", "shield");
           return;
         }
 
-        // Primeira execução: inicia limpo para cadastrar paciente ou carregar demonstração
+        // Primeira execução: inicia limpo para cadastrar paciente ou carregar prontuário modelo
         currentPatient = null;
         initControls();
         renderEmptyState();
@@ -4146,7 +4209,7 @@ initControls();
         syncToIndexedDB(patientsData, clinicalSyntheses);
 
         if (showFeedback) {
-          showToast("Dados salvos no seu computador!", "💾");
+          showToast("Dados salvos no seu computador!", "save");
         }
       } catch (err) {
         console.error("Erro ao salvar no localStorage:", err);
@@ -4155,7 +4218,7 @@ initControls();
     }
 
     function resetToDemonstrationData() {
-      if (confirm("Deseja realmente restaurar o prontuário inicial de exemplo? Isso redefinirá as alterações não exportadas.")) {
+      if (confirm("Deseja realmente restaurar o prontuário modelo inicial? Isso redefinirá as alterações não exportadas.")) {
         for (const k in patientsData) delete patientsData[k];
         for (const k in clinicalSyntheses) delete clinicalSyntheses[k];
         Object.assign(patientsData, JSON.parse(JSON.stringify(DEFAULT_PATIENTS_BACKUP)));
@@ -4166,7 +4229,7 @@ initControls();
     
 initControls();
         switchPatient("T.P.F.");
-        showToast("Prontuário inicial restaurado!", "✓");
+        showToast("Prontuário modelo restaurado!", "check");
       }
     }
 
@@ -4189,7 +4252,7 @@ initControls();
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Backup exportado com sucesso!", "📥");
+      showToast("Backup exportado com sucesso!", "download");
       closeDataMenu();
     }
 
@@ -4211,7 +4274,7 @@ initControls();
         
 initControls();
             switchPatient(patientNames[0]);
-            showToast("Backup restaurado com sucesso!", "✅");
+            showToast("Backup restaurado com sucesso!", "check");
           } else {
             alert("Formato de arquivo de backup inválido.");
           }
@@ -4242,13 +4305,13 @@ initControls();
       closeDataMenu();
     });
 
-    function showToast(text, icon = "✅") {
+    function showToast(text, icon = "check") {
       const toast = document.getElementById("toastMessage");
       const toastText = document.getElementById("toastText");
       const toastIcon = document.getElementById("toastIcon");
       if (!toast) return;
       toastText.innerText = text;
-      toastIcon.innerText = icon;
+      toastIcon.innerHTML = (icon && String(icon).trim().startsWith("<svg")) ? icon : uiIcon(icon || "check", 16, "display:block;");
       toast.classList.add("show");
       setTimeout(() => {
         toast.classList.remove("show");
@@ -4291,7 +4354,7 @@ initControls();
         initControls();
         switchPatient(existingKey);
         closeNewPatientModal();
-        showToast(`Paciente ${existingKey} já cadastrad${isFemalePatient(existingKey) ? "a" : "o"}. Prontuário aberto!`, "👤");
+        showToast(`Paciente ${existingKey} já cadastrad${isFemalePatient(existingKey) ? "a" : "o"}. Prontuário aberto!`, "user");
         return;
       }
 
@@ -4334,7 +4397,7 @@ initControls();
 initControls();
       switchPatient(name);
       closeNewPatientModal();
-      showToast(`Paciente ${name} cadastrad${isFemalePatient(name) ? "a" : "o"} com sucesso!`, "👤");
+      showToast(`Paciente ${name} cadastrad${isFemalePatient(name) ? "a" : "o"} com sucesso!`, "user");
     }
 
     // ==========================================
@@ -4349,7 +4412,7 @@ initControls();
       const nameInput = document.getElementById("pdfPatientName");
       if (banner) {
         banner.style.display = "flex";
-        banner.innerHTML = `🎯 <strong>Paciente Destino:</strong> O formulário importado será anexado ao prontuário de <strong>${patientName}</strong>.`;
+        banner.innerHTML = `${uiIcon("target", 15, "flex-shrink:0;")} <span><strong>Paciente Destino:</strong> O formulário importado será anexado ao prontuário de <strong>${escapeHtml(patientName)}</strong>.</span>`;
       }
       if (nameInput) {
         nameInput.value = patientName;
@@ -4367,7 +4430,7 @@ initControls();
         if (targetPatientForImport) {
           if (banner) {
             banner.style.display = "flex";
-            banner.innerHTML = `🎯 <strong>Paciente Destino:</strong> O formulário importado será anexado ao prontuário de <strong>${targetPatientForImport}</strong>.`;
+            banner.innerHTML = `${uiIcon("target", 15, "flex-shrink:0;")} <span><strong>Paciente Destino:</strong> O formulário importado será anexado ao prontuário de <strong>${escapeHtml(targetPatientForImport)}</strong>.</span>`;
           }
           if (nameInput) {
             nameInput.value = targetPatientForImport;
@@ -4399,7 +4462,7 @@ initControls();
         saveToLocalStorage(false);
         initControls();
         renderPatientView(patientName);
-        showToast(`Formulário "${formTitle}" excluído com sucesso!`, "🗑️");
+        showToast(`Formulário "${formTitle}" excluído com sucesso!`, "trash");
       }
     }
 
@@ -4419,7 +4482,7 @@ initControls();
           initControls();
           switchPatient(patientNames[0]);
         }
-        showToast("Cadastro excluído com sucesso.", "🗑️");
+        showToast("Cadastro excluído com sucesso.", "trash");
       }
     }
 
@@ -4434,7 +4497,7 @@ initControls();
       html += '    Nenhum Prontuário Ativo no Momento';
       html += '  </h2>';
       html += '  <p style="font-size: 15px; color: var(--text-muted); max-width: 540px; margin: 0 auto 36px; line-height: 1.6;">';
-      html += '    Os prontuários ficam salvos apenas localmente no seu navegador. Escolha uma opção abaixo para iniciar um novo atendimento ou carregar o prontuário de exemplo:';
+      html += '    Os prontuários ficam salvos apenas localmente no seu navegador. Escolha uma opção abaixo para iniciar um novo atendimento ou carregar o prontuário modelo:';
       html += '  </p>';
       html += '  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left; margin-bottom: 28px;">';
       
@@ -4452,14 +4515,14 @@ initControls();
       html += '      </button>';
       html += '    </div>';
 
-      // Card 2: Carregar Prontuário de Exemplo
+      // Card 2: Carregar Prontuário Modelo
       html += '    <div class="empty-action-card" onclick="restoreDemoWithoutConfirm()" style="background: var(--card-subtle-bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 26px; cursor: pointer; transition: all 0.2s ease;">';
       html += '      <div style="margin-bottom: 12px; color: var(--primary);"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>';
       html += '      <h3 style="font-family: var(--font-family-title); font-size: 17px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px;">';
-      html += '        Carregar Prontuário de Exemplo';
+      html += '        Carregar Prontuário Modelo';
       html += '      </h3>';
       html += '      <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">';
-      html += '        Carregue o prontuário preenchido com histórico de consultas e sínteses clínicas para explorar o fluxo do painel.';
+      html += '        Carregue o prontuário preenchido com histórico de consultas e sínteses clínicas para consultar a estrutura completa do painel.';
       html += '      </p>';
       html += '      <button class="btn-action-secondary" style="width: 100%; justify-content: center; pointer-events: none;">';
       html += '        Carregar Prontuário';
@@ -4492,7 +4555,7 @@ initControls();
       currentPatient = patientNames[0] || "T.P.F.";
       initControls();
       switchPatient(currentPatient);
-      showToast("Prontuário de exemplo carregado com sucesso!", "✓");
+      showToast("Prontuário modelo carregado com sucesso!", "check");
     }
 
     function closeModalOnBg(e, modalId) {
@@ -4577,42 +4640,6 @@ initControls();
       if (modal) modal.classList.remove("active");
     }
 
-    function copyPixKey() {
-      const pixKey = "f3605cd9-0b5c-48e4-9a5d-a45e7fd00b68";
-      const btn = document.getElementById("btnCopyPix");
-      const input = document.getElementById("pixKeyInput");
-
-      const onSuccess = () => {
-        if (btn) {
-          btn.innerHTML = "✅ Chave Copiada!";
-          btn.style.background = "#2e7d32";
-          btn.style.borderColor = "#2e7d32";
-          btn.style.color = "#ffffff";
-          setTimeout(() => {
-            btn.innerHTML = "📋 Copiar Chave";
-            btn.style.background = "";
-            btn.style.borderColor = "";
-            btn.style.color = "";
-          }, 3000);
-        }
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pixKey).then(onSuccess).catch(() => {
-          if (input) {
-            input.select();
-            document.execCommand("copy");
-            onSuccess();
-          }
-        });
-      } else if (input) {
-        input.select();
-        document.execCommand("copy");
-        onSuccess();
-      }
-    }
-  
-    
     // Funções de Apoio ao Projeto via Pix
     function openSupportModal() {
       const modal = document.getElementById("supportModalOverlay");
@@ -4631,12 +4658,12 @@ initControls();
 
       const onSuccess = () => {
         if (btn) {
-          btn.innerHTML = "✅ Chave Copiada!";
+          btn.innerHTML = uiIcon("check", 14, "vertical-align:-2px;margin-right:4px;") + "Chave Copiada!";
           btn.style.background = "#2e7d32";
           btn.style.borderColor = "#2e7d32";
           btn.style.color = "#ffffff";
           setTimeout(() => {
-            btn.innerHTML = "📋 Copiar Chave";
+            btn.innerHTML = uiIcon("clipboard", 14, "vertical-align:-2px;margin-right:4px;") + "Copiar Chave";
             btn.style.background = "";
             btn.style.borderColor = "";
             btn.style.color = "";
@@ -5409,7 +5436,7 @@ initControls();
         closePdfModal();
         initControls();
         switchPatient(patientName);
-        showToast(`Formulário de ${patientName} salvo no prontuário com sucesso!`, "✅");
+        showToast(`Formulário de ${patientName} salvo no prontuário com sucesso!`, "check");
       } catch (err) {
         console.error("Erro ao salvar formulário:", err);
         alert("Erro ao salvar formulário: " + err.message);
@@ -5578,9 +5605,10 @@ initControls();
       background: var(--primary-light);
     }
     .drop-zone-icon {
-      font-size: 42px;
+      color: var(--primary);
       margin-bottom: 10px;
-      display: block;
+      display: flex;
+      justify-content: center;
     }
     .drop-zone p {
       font-size: 14px;
@@ -5867,24 +5895,25 @@ initControls();
   <div class="modal-overlay" id="pdfModalOverlay" onclick="closeModalOnBg(event, 'pdfModalOverlay')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📄 Importar Questionário em PDF</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Importar Questionário em PDF</h3>
         <button class="modal-close" onclick="closePdfModal()">&times;</button>
       </div>
       <div class="modal-body">
                 <div id="pdfTargetPatientBanner" class="patient-target-banner" style="display: none;"></div>
-        <div class="storage-banner">
-          🔒 <strong>100% Seguro & Privado:</strong> O PDF é processado diretamente no seu computador. Nenhum dado de paciente é enviado para a nuvem.
+        <div class="storage-banner" style="display:flex;align-items:center;gap:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span><strong>100% Seguro &amp; Privado:</strong> O PDF é processado diretamente no seu computador. Nenhum dado de paciente é enviado para a nuvem.</span>
         </div>
         
         <div class="drop-zone" id="pdfDropZone" onclick="triggerPdfFileInput(event)">
-          <span class="drop-zone-icon">📥</span>
+          <span class="drop-zone-icon" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
           <p>Clique para selecionar ou arraste o PDF do questionário aqui</p>
           <span>Compatível com questionários do Nutrio, Google Forms, Anamneses e Check-ins</span>
           <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;" onchange="handlePdfFileUpload(this.files)" />
         </div>
 
         <div id="pdfProcessingStatus" style="display: none; padding: 12px; background: #faf5ee; border-radius: 8px; font-size: 13px; color: var(--accent); font-weight: 600; text-align: center;">
-          ⏳ Lendo e extraindo respostas do PDF...
+          Lendo e extraindo respostas do PDF...
         </div>
 
         <div id="pdfPreviewSection" style="display: none; flex-direction: column; gap: 14px;">
@@ -5892,7 +5921,7 @@ initControls();
             <label>Paciente Detectada:</label>
             <div style="display: flex; gap: 8px;">
               <input type="text" id="pdfPatientName" placeholder="Ex: T.P.F. ou Nome do Paciente" style="flex: 1;" />
-              <button class="btn-action-secondary" type="button" onclick="anonymizePatientInput()" title="Converter para siglas (Ex: Tatiana Lopes -> T.L.)">🔒 Sigla</button>
+              <button class="btn-action-secondary" type="button" onclick="anonymizePatientInput()" title="Converter para siglas (Ex: Tatiana Lopes -> T.L.)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Sigla</button>
             </div>
           </div>
 
@@ -5917,9 +5946,9 @@ initControls();
       <div class="modal-footer">
         <button class="btn-action-secondary" onclick="closePdfModal()">Cancelar</button>
         <button class="btn-action-secondary" onclick="openInstructionsModal()" style="border-color: var(--primary); color: var(--primary); font-weight: 700;" title="Como utilizar o painel e gerenciar backups">
-        📖 Instruções
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Instruções
       </button>
-      <button class="btn-import-pdf" id="btnSavePdfForm" style="display: none;" onclick="confirmSavePdfForm()">✅ Salvar no Prontuário</button>
+      <button class="btn-import-pdf" id="btnSavePdfForm" style="display: none;" onclick="confirmSavePdfForm()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><polyline points="20 6 9 17 4 12"/></svg>Salvar no Prontuário</button>
       </div>
     </div>
   </div>
@@ -5928,7 +5957,7 @@ initControls();
   <div class="modal-overlay" id="newPatientModalOverlay" onclick="closeModalOnBg(event, 'newPatientModalOverlay')">
     <div class="modal-box" style="max-width: 480px;">
       <div class="modal-header">
-        <h3>➕ Cadastrar Novo Paciente</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Cadastrar Novo Paciente</h3>
         <button class="modal-close" onclick="closeNewPatientModal()">&times;</button>
       </div>
       <div class="modal-body">
@@ -5941,7 +5970,7 @@ initControls();
       <div class="modal-footer">
         <button class="btn-action-secondary" onclick="closeNewPatientModal()">Cancelar</button>
         <button class="btn-action-secondary" onclick="openInstructionsModal()" style="border-color: var(--primary); color: var(--primary); font-weight: 700;" title="Como utilizar o painel e gerenciar backups">
-        📖 Instruções
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Instruções
       </button>
       <button class="btn-import-pdf" onclick="confirmCreateNewPatient()">Criar Paciente</button>
       </div>
@@ -5950,7 +5979,7 @@ initControls();
 
   <!-- Toast Notification Element -->
   <div class="toast-msg" id="toastMessage">
-    <span id="toastIcon">✅</span>
+    <span id="toastIcon" style="display:inline-flex;align-items:center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
     <span id="toastText">Operação realizada com sucesso!</span>
   </div>
 
@@ -5960,7 +5989,7 @@ initControls();
   <div class="modal-overlay" id="importExportModalOverlay" onclick="closeModalOnBg(event, 'importExportModalOverlay')">
     <div class="modal-box" style="max-width: 580px;">
       <div class="modal-header">
-        <h3>💾 Dados &amp; Backup do Prontuário</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Dados &amp; Backup do Prontuário</h3>
         <button class="modal-close" onclick="closeImportExportModal()">&times;</button>
       </div>
       <div class="modal-body" style="line-height: 1.6; font-size: 14px; padding-right: 8px;">
@@ -5970,26 +5999,26 @@ initControls();
 
         <div style="background: var(--card-subtle-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;">
           <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-            <span>📤</span> Exportar Cópia de Segurança
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Exportar Cópia de Segurança
           </h4>
           <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
             Baixa um arquivo JSON seguro com o histórico completo de todos os pacientes para você salvar no seu Google Drive, nuvem ou pendrive.
           </p>
           <button class="btn-import-patient-form" style="width: 100%; justify-content: center;" onclick="exportFullBackup()">
-            💾 Baixar Arquivo de Backup (.json)
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Baixar Arquivo de Backup (.json)
           </button>
         </div>
 
         <div style="background: var(--card-subtle-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;">
           <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
-            <span>📥</span> Restaurar Cópia de Segurança
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Restaurar Cópia de Segurança
           </h4>
           <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
             Se trocou de computador ou deseja recuperar seus dados, selecione seu arquivo de backup (.json) para restaurar todos os cadastros instantaneamente.
           </p>
           <input type="file" id="backupFileInput" accept=".json" style="display: none;" onchange="handleBackupFileSelected(event)">
           <button class="btn-action-secondary" style="width: 100%; justify-content: center; padding: 10px 16px;" onclick="document.getElementById('backupFileInput').click()">
-            📂 Selecionar Arquivo JSON para Restaurar
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:6px;"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Selecionar Arquivo JSON para Restaurar
           </button>
         </div>
       </div>
@@ -6002,39 +6031,39 @@ initControls();
   <div class="modal-overlay" id="instructionsModalOverlay" onclick="closeModalOnBg(event, 'instructionsModalOverlay')">
     <div class="modal-box" style="max-width: 720px;">
       <div class="modal-header">
-        <h3>📖 Como Usar o Painel Nutricional</h3>
+        <h3 style="display:flex;align-items:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Como Usar o Painel Nutricional</h3>
         <button class="modal-close" onclick="closeInstructionsModal()">&times;</button>
       </div>
             <div class="modal-body" style="line-height: 1.7; font-size: 14px; max-height: 75vh; overflow-y: auto; padding-right: 8px;">
         <div style="background: var(--card-subtle-bg); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-bottom: 22px;">
-          <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px;">💡 Bem-vindo(a) ao seu Painel de Prontuários Clínicos!</h4>
+          <h4 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px;">Bem-vindo(a) ao seu Painel de Prontuários Clínicos</h4>
           <p style="margin: 0; color: var(--text);">Esta plataforma foi desenvolvida sob medida para simplificar a rotina de consultas nutricionais. Ela reúne questionários de pré-consulta, anamneses, check-ins periódicos e condutas em um prontuário ágil, seguro e integrado.</p>
         </div>
 
-        <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 18px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">⚡ 1. Barra de Ações Rápidas do Cabeçalho</h4>
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 18px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">1. Barra de Ações Rápidas do Cabeçalho</h4>
         <ul style="padding-left: 20px; margin-bottom: 18px; color: var(--text);">
-          <li style="margin-bottom: 6px;"><strong>📖 Instruções:</strong> Abre este guia interativo.</li>
-          <li style="margin-bottom: 6px;"><strong>💾 Dados &amp; Backup ▾:</strong> Permite exportar o prontuário completo em formato JSON ou restaurá-lo.</li>
-          <li style="margin-bottom: 6px;"><strong>🖨️ Imprimir / PDF:</strong> Gera uma versão limpa para impressão ou salvamento em PDF.</li>
+          <li style="margin-bottom: 6px;"><strong>Instruções:</strong> Abre este guia interativo.</li>
+          <li style="margin-bottom: 6px;"><strong>Dados &amp; Backup:</strong> Permite exportar o prontuário completo em formato JSON ou restaurá-lo.</li>
+          <li style="margin-bottom: 6px;"><strong>Imprimir / PDF:</strong> Gera uma versão limpa para impressão ou salvamento em PDF.</li>
         </ul>
 
-        <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 18px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">📥 2. Como Importar Formulários em PDF (Nutrio, Google Forms, Check-ins)</h4>
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 18px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">2. Como Importar Formulários em PDF (Nutrio, Google Forms, Check-ins)</h4>
         <ol style="padding-left: 20px; margin-bottom: 18px; color: var(--text);">
-          <li style="margin-bottom: 6px;">Selecione o paciente desejado no menu superior (ou clique em <strong>➕ Novo Paciente</strong> caso seja o primeiro atendimento).</li>
-          <li style="margin-bottom: 6px;">Clique no botão verde <strong>📄 + Importar Formulário</strong> no cartão do paciente.</li>
-          <li style="margin-bottom: 6px;">Clique na caixa pontilhada ou arraste e solte o PDF do questionário:</li>
-          <li style="margin-bottom: 6px;">Confira a prévia e clique em <strong>✅ Salvar no Prontuário</strong>.</li>
+          <li style="margin-bottom: 6px;">Selecione o paciente desejado no menu superior (ou clique em <strong>Novo Paciente</strong> caso seja o primeiro atendimento).</li>
+          <li style="margin-bottom: 6px;">Clique no botão verde <strong>Importar Formulário</strong> no cartão do paciente.</li>
+          <li style="margin-bottom: 6px;">Clique na caixa pontilhada ou arraste e solte o PDF do questionário.</li>
+          <li style="margin-bottom: 6px;">Confira a prévia e clique em <strong>Salvar no Prontuário</strong>.</li>
         </ol>
 
-        <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 18px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">💾 3. O que é o arquivo "JSON de Backup"?</h4>
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 18px 0 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">3. O que é o arquivo "JSON de Backup"?</h4>
         <p style="color: var(--text-muted); margin-bottom: 8px;">O arquivo <code>.json</code> funciona como uma cópia de segurança digital completa, leve e segura. Você não precisa abri-lo:</p>
         <ul style="padding-left: 20px; margin-bottom: 18px; color: var(--text);">
-          <li style="margin-bottom: 6px;"><strong>Exportar Backup:</strong> Salve uma cópia em seu Google Drive ou pendrive com regularidade através de <em>💾 Dados &amp; Backup ▾ ➔ Exportar Backup (JSON)</em>.</li>
-          <li style="margin-bottom: 6px;"><strong>Restaurar Backup:</strong> Ao trocar de notebook ou formatar o computador, acesse <em>📥 Restaurar Backup (JSON)</em> para recarregar todos os prontuários e retornos no mesmo instante.</li>
+          <li style="margin-bottom: 6px;"><strong>Exportar Backup:</strong> Salve uma cópia em seu Google Drive ou pendrive com regularidade através de <em>Dados &amp; Backup &gt; Exportar Backup (JSON)</em>.</li>
+          <li style="margin-bottom: 6px;"><strong>Restaurar Backup:</strong> Ao trocar de notebook ou formatar o computador, acesse <em>Restaurar Backup (JSON)</em> para recarregar todos os prontuários e retornos no mesmo instante.</li>
         </ul>
 
         <div style="background: rgba(110, 139, 117, 0.08); border-left: 4px solid var(--primary); padding: 14px 18px; border-radius: 0 10px 10px 0; margin-top: 20px;">
-          <h4 style="font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">🛡️ 4. Privacidade Absoluta (LGPD)</h4>
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">4. Privacidade Absoluta (LGPD)</h4>
           <p style="margin: 0; color: var(--text);">Nenhum dado ou documento sai do seu computador. Todo o processamento de leitura de PDF e armazenamento ocorre dentro da memória local do seu navegador.</p>
         </div>
       </div>
@@ -6049,7 +6078,7 @@ initControls();
     <div class="modal-box" style="max-width: 520px; border-radius: 14px;">
       <div class="modal-header">
         <h3 style="display: flex; align-items: center; gap: 8px;">
-          ☕ Apoie o Painel Nutricional
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> Apoie o Painel Nutricional
         </h3>
         <button class="modal-close" onclick="closeSupportModal()">&times;</button>
       </div>
@@ -6065,13 +6094,13 @@ initControls();
         </p>
 
         <div style="background: #ffffff; border: 1.5px solid #e2ddd3; border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
-          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary-dark); margin-bottom: 6px;">
-            🔑 Chave Pix (Aleatória):
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Chave Pix (Aleatória):
           </div>
           <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
             <input type="text" id="pixKeyInput" value="f3605cd9-0b5c-48e4-9a5d-a45e7fd00b68" readonly style="flex: 1; min-width: 260px; font-family: monospace; font-size: 13.5px; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 6px; background: #fdfdfd; color: var(--text); user-select: all;" />
             <button id="btnCopyPix" class="btn-import-pdf" onclick="copyPixKey()" style="white-space: nowrap; padding: 8px 16px; font-size: 13px;">
-              📋 Copiar Chave
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px;"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>Copiar Chave
             </button>
           </div>
           <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 8px; font-weight: 600;">
@@ -6080,7 +6109,7 @@ initControls();
         </div>
 
         <p style="margin: 0; text-align: center; color: var(--text-muted); font-size: 13px;">
-          Muito obrigada pelo carinho e apoio à tecnologia na nutrição! 🦾🌱
+          Muito obrigada pelo carinho e apoio à tecnologia na nutrição.
         </p>
       </div>
       <div class="modal-footer" style="justify-content: flex-end;">
@@ -6093,7 +6122,7 @@ initControls();
     <div class="footer-inner">
       <p style="margin: 0;">Desenvolvido por <strong>Thaý Carvalho - Núcleo Vida Nutrição</strong></p>
       <button class="btn-support-pill" onclick="openSupportModal()" title="Apoie o desenvolvimento deste painel gratuito">
-        ☕ Apoie este Projeto (Pix)
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px;"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>Apoie este Projeto (Pix)
       </button>
     </div>
   </footer>
